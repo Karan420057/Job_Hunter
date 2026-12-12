@@ -20,7 +20,7 @@ app.use(express.urlencoded({extended:true}));
 app.use(cookieParser());
 const corsOptions = {
     // origin:'http://localhost:5173',
-    origin:'https://job-hunter-zxb3.onrender.com',
+    origin:'https://job-hunter-1-sbrl.onrender.com',
     credentials:true
 }
 
