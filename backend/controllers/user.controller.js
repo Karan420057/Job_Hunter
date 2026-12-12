@@ -103,13 +103,34 @@ export const register = async (req, res) => {
             success: true
         });
 
-    } catch (error) {
+    // } catch (error) {
 
-        console.error(
-            "Registration failed",
-            error.name,
-            error.code || error.http_code
-        );
+    //     console.error(
+    //         "Registration failed",
+    //         error.name,
+    //         error.code || error.http_code
+    //     );
+
+    //     if (error.code === 11000) {
+    //         return res.status(409).json({
+    //             success: false,
+    //             message: "Email already registered."
+    //         });
+    //     }
+
+    //     return res.status(500).json({
+    //         success: false,
+    //         message: "Registration failed on the server."
+    //     });
+    // }
+
+    } catch (error) {
+        console.error("Registration Error:", {
+            name: error.name,
+            message: error.message,
+            code: error.code,
+            httpCode: error.http_code
+        });
 
         if (error.code === 11000) {
             return res.status(409).json({
