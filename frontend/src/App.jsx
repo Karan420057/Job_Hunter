@@ -45,12 +45,6 @@ const appRouter = createBrowserRouter([
     path:"/profile",
     element:<Profile/>
   },
-
-  // Admin interface
-  // {
-  //   path:"/admin/companies",
-  //   element:<ProtectedRoute><Companies/></ProtectedRoute>
-  // },
   {
     path:"/admin/companies",
     element:<Companies/>
