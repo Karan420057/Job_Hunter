@@ -52,20 +52,41 @@ const Signup = () => {
         }
         try {
             dispatch(setLoading(true));
+            // const res = await axios.post(`${USER_API_END_POINT}/register`, formData, {
+            //     headers:{
+            //         "Content-Type":"multipart/form-data"
+            //     },
+            //     withCredentials:true
+            // });
+
             const res = await axios.post(`${USER_API_END_POINT}/register`, formData, {
-                headers:{
-                    "Content-Type":"multipart/form-data"
-                },
-                withCredentials:true
-            });
+                    withCredentials:true
+                }
+            );
 
             if(res.data.success) {
                 navigate("/login");
                 toast.success(res.data.message);
             }
+        // } catch (error) {
+        //     console.log(error);
+        //     toast.error(error?.response?.data?.message || "Something went wrong");
+        // } finally {
+        //     dispatch(setLoading(false));
+        // }
+
         } catch (error) {
-            console.log(error);
-            toast.error(error?.response?.data?.message || "Something went wrong");
+
+            const status = error.response?.status;
+
+            const fallback = status === 404
+                ? "Signup API not found (404). Check the deployment."
+                : status
+                ? `Signup failed (HTTP ${status}).`
+                : "Could not reach the signup server.";
+
+            toast.error(error.response?.data?.message || fallback);
+
         } finally {
             dispatch(setLoading(false));
         }

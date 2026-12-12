@@ -1,6 +1,5 @@
 import express from "express";
 import cookieParser from "cookie-parser";
-import cors from "cors";
 import dotenv from "dotenv";
 import connectDB from "./utils/db.js";
 import userRoute from "./routes/user.route.js";
@@ -18,29 +17,39 @@ const _dirname = path.resolve();
 app.use(express.json());
 app.use(express.urlencoded({extended:true}));
 app.use(cookieParser());
-const corsOptions = {
-    // origin:'http://localhost:5173',
-    origin:'https://job-hunter-1-sbrl.onrender.com',
-    credentials:true
-}
-
-app.use(cors(corsOptions));
 
 const PORT = process.env.PORT || 3000;
 
 
-// api's
+// Same-origin API. The development server proxies /api to Express.
+app.get("/api/health", (_, res) =>
+    res.json({ service: "job-hunter-api" })
+);
+
+app.use("/api/v1/user/register", (req, res, next) => {
+    res.on("finish", () =>
+        console.info("Registration", req.method, res.statusCode)
+    );
+    next();
+});
+
 app.use("/api/v1/user", userRoute);
 app.use("/api/v1/company", companyRoute);
 app.use("/api/v1/job", jobRoute);
 app.use("/api/v1/application", applicationRoute);
 
+app.use("/api", (_, res) => res.status(404).json({
+    success: false,
+    message: "API route not found."
+}));
+
 app.use(express.static(path.join(_dirname, "/frontend/dist")));
+
 app.get('/{*splat}', (_, res) => {
-    res.sendFile(path.resolve(_dirname, "frontend", "dist", "index.html"));
+    res.sendFile(
+        path.resolve(_dirname, "frontend", "dist", "index.html")
+    );
 })
-
-
 
 app.listen(PORT,()=>{
     connectDB();
